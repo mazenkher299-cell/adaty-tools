@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-title-ar="كيف تتبع عدد من مسح رمز QR باستخدام روابط UTM | أداتي" data-title-en="How to Track QR Code Scans with UTM Links | Adaty">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كيف تتبع عدد من مسح رمز QR باستخدام روابط UTM | أداتي</title>
+  <meta name="description" content="رمز QR بدون رابط متتبع لا يخبرك بشيء. تعلم كيف تبني رابط UTM لرمزك، وكيف تقرأ النتائج في جوجل أناليتكس، وتفرق بين المسح والزيارة." />
+  <meta name="keywords" content="تتبع رمز QR, رابط UTM, وسوم UTM, تحليلات رمز QR, قياس حملات QR" />
+  <link rel="canonical" href="https://mazenkher299-cell.github.io/adaty-tools/guides/qr-code-utm-tracking.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "كيف تتبع عدد من مسح رمز QR باستخدام روابط UTM",
+      "description": "رمز QR بدون رابط متتبع لا يخبرك بشيء. تعلم كيف تبني رابط UTM لرمزك، وكيف تقرأ النتائج في جوجل أناليتكس، وتفرق بين المسح والزيارة.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "ar",
+      "author": { "@type": "Organization", "name": "Adaty" },
+      "publisher": { "@type": "Organization", "name": "Adaty" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mazenkher299-cell.github.io/adaty-tools/guides/qr-code-utm-tracking.html" }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" class="brand-mark" width="34" height="34" />
+        <span class="lang-block" data-lang="ar">أداتي</span>
+        <span class="lang-block" data-lang="en">Adaty</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-nav-link" href="../"><span class="lang-block" data-lang="ar">الأدوات</span><span class="lang-block" data-lang="en">Tools</span></a>
+        <a class="header-nav-link is-active" href="./"><span class="lang-block" data-lang="ar">الشروحات</span><span class="lang-block" data-lang="en">Guides</span></a>
+        <button id="langToggleBtn" type="button" class="lang-btn"><span>English</span></button>
+        <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle theme">
+          <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../"><span class="lang-block" data-lang="ar">الرئيسية</span><span class="lang-block" data-lang="en">Home</span></a>
+      <span>/</span>
+      <a href="./"><span class="lang-block" data-lang="ar">الشروحات</span><span class="lang-block" data-lang="en">Guides</span></a>
+      <span>/</span>
+      <span><span class="lang-block" data-lang="ar">تتبع QR</span><span class="lang-block" data-lang="en">QR Tracking</span></span>
+    </nav>
+
+    <!-- ARABIC ARTICLE -->
+    <article class="article-card lang-block" data-lang="ar">
+      <header class="article-header">
+        <span class="guide-tag">رموز QR</span>
+        <h1>كيف تتبع عدد من مسح رمز QR باستخدام روابط UTM</h1>
+        <div class="article-meta">
+          <span>وقت القراءة: 6 دقائق</span>
+          <span>تحديث: ديسمبر 2026</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <p class="article-lead">تطبع مئة ملصق برمز QR، وتوزعها في معرض أو متجر، ثم تسأل نفسك: كم شخصاً مسح الرمز فعلاً؟ إذا كان الرابط الذي داخل الرمز هو صفحتك الرئيسية بلا أي وسم، فالجواب في تحليلاتك سيكون «لا أعرف»، لأن الزيارة تبدو مثل أي زيارة أخرى.</p>
+
+        <h2>لماذا الرمز بلا وسم لا يخبرك بشيء</h2>
+
+        <p>جوجل أناليتكس يعرف من أين جاء الزائر: بحث، إعلان، رابط في موقع آخر. لكنه لا يعرف أن هذا الزائر جاء من ملصق على طاولة في كافيه، إلا إذا أخبرته أنت بذلك عبر وسم في الرابط. الوسم هو الفرق بين «زيارات» و«زيارات من رمز QR في فرع المعادي».</p>
+
+        <h2>وسوم UTM: ما تحتاجه فعلاً</h2>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>الوسم</th>
+                <th>المعنى</th>
+                <th>مثال</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>utm_source</td><td>مصدر الزيارة</td><td>['qr', 'mono']</td></tr>
+              <tr><td>utm_medium</td><td>نوع الوسيط</td><td>['print', 'mono']</td></tr>
+              <tr><td>utm_campaign</td><td>اسم الحملة</td><td>['menu-2026', 'mono']</td></tr>
+              <tr><td>utm_content</td><td>تفصيل إضافي</td><td>['table-tent', 'mono']</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>الرابط الكامل يبدو هكذا: <span dir="ltr">https://example.com/menu?utm_source=qr&amp;utm_medium=print&amp;utm_campaign=menu-2026</span>. لاحظ أن أول وسم يبدأ بعلامة استفهام، وكل وسم بعده يبدأ بعلامة العطف. خطأ واحد في هذه العلامات يجعل الرابط يفتح صفحة خطأ أو يفتح الصفحة بلا أي تتبع.</p>
+
+        <h2>خطوات التنفيذ</h2>
+
+        <ol>
+          <li>اكتب رابط الصفحة التي تريد أن تصل إليها، كاملة.</li>
+          <li>أضف الوسوم الأربعة، واكتبها بحروف صغيرة وبلا مسافات.</li>
+          <li>افتح الرابط في متصفح واختبر أنه يفتح الصفحة الصحيحة.</li>
+          <li>أنشئ رمز QR من الرابط المتتبع، وليس من الرابط الأصلي.</li>
+          <li>اطبع الرمز، ثم امسحه بهاتفك أنت قبل التوزيع.</li>
+          <li>بعد أسبوع، افتح جوجل أناليتكس وابحث عن الحملة بالاسم الذي اخترته.</li>
+        </ol>
+
+        <div class="guide-callout"><strong>نصيحة:</strong> اجعل اسم الحملة واضحاً لك وحدك، مثل <span dir="ltr">menu-cairo-nasr-city-oct</span>، لأنك ستعود إليه بعد شهور وستحتاج أن تفهمه من أول نظرة.</div>
+
+        <h2>قراءة النتائج في أناليتكس</h2>
+
+        <p>في جوجل أناليتكس، اذهب إلى التقارير ثم الاستحواذ ثم حركة المرور من الحملات. ستجد حملتك بالاسم، وسترى عدد الجلسات وعدد المستخدمين ومعدل الارتداد. الفارق بين الجلسات والمستخدمين مهم: مستخدم واحد قد يفتح الرمز مرتين، فتحسب جلستين.</p>
+
+        <p>راقب أيضاً مدة الجلسة. رمز QR يفتح صفحة على هاتف في مكان عام، فإذا كانت مدة الجلسة ثوانٍ معدودة ومعدل الارتداد مرتفعاً، فالمشكلة في الصفحة التي تفتح وليس في الرمز.</p>
+
+        <h2>الرموز الديناميكية: الحقيقة والاشتراك</h2>
+
+        <p>الرموز الديناميكية التي تتيح تغيير الرابط بعد الطباعة تعمل عبر خدمة تحويل في المنتصف، ومعظمها باشتراك شهري، وإذا توقف الاشتراك يتوقف الرمز عن العمل. إذا كنت ستطبع مئة ملصق، فاحسب تكلفة الاشتراك قبل أن تعتمد عليها، أو استخدم رمزاً ثابتاً برابط متتبع مباشر ولا يعتمد على أي خدمة.</p>
+
+        <h2>أخطاء شائعة</h2>
+
+        <ul>
+          <li>كتابة الوسوم بحروف كبيرة، فتظهر الحملة مرتين في التقرير.</li>
+          <li>استخدام مسافات داخل الرابط، فلا يعمل أصلاً.</li>
+          <li>وضع رابط طويل جداً داخل رمز صغير، فيصبح كثيفاً وصعب المسح.</li>
+          <li>نسيان اختبار الرمز قبل الطباعة، فتُطبع مئة ملصق لا تعمل.</li>
+        </ul>
+
+        <h2>كم ملصقاً تحتاج لكل حملة</h2>
+
+        <p>اجعل لكل مكان ملصقاً خاصاً به: ملصق للطاولات، ملصق للكاشير، ملصق في نشرة إعلانية. الفرق في الوسم يخبرك أي مكان يجلب زواراً فعلاً، وقد تكتشف أن نصف الملصقات لا يمسحها أحد وأن مكاناً واحداً يجلب أغلب الحركة.</p>
+
+        <h2>الفرق بين المسح والزيارة</h2>
+
+        <p>المسح حدث على الهاتف، والزيارة حدث على موقعك. بينهما أشياء كثيرة قد تفشل: كاميرا لا تقرأ، رابط خطأ، شبكة بطيئة، أو صفحة تفتح ببطء فيغلقها الزائر. لذلك عدد المسحات الحقيقي أكبر من عدد الزيارات المسجلة، ولا تحكم على الحملة من رقم واحد.</p>
+
+        <h2>ماذا تفعل بالنتائج</h2>
+
+        <p>إذا كانت الحملة تعمل، كررها في أماكن مشابهة ووسّعها. وإذا كانت لا تعمل، فقبل أن تلغيها اختبر الرمز بنفسك في نفس المكان، فقد يكون الضوء أو مكان الملصق هو المشكلة وليس الفكرة كلها.</p>
+
+        <h2>كيف تقارن حملتين</h2>
+
+        <p>إذا وزعت ملصقات في مكانين، فأعط كل مكان اسم حملة مختلفاً. بعد أسبوعين، افتح التقرير وقارن عدد الجلسات لكل حملة. قد تجد أن مكاناً واحداً يجلب أغلب الزيارات، وهنا القرار الصحيح هو مضاعفة الملصقات هناك بدل توزيع المزيد في كل مكان.</p>
+
+        <h2>مدة الحملة وتوقفها</h2>
+
+        <p>حدد تاريخاً لمراجعة الحملة قبل أن تبدأ. الملصقات التي تبقى سنوات على طاولة متجر تعطي زيارات مستمرة، لكنها تعطي أيضاً رقماً مختلطاً لا يخبرك إن كانت تعمل الآن أم كانت تعمل قبل سنة. سجّل تاريخ بداية كل حملة في اسم الوسم نفسه.</p>
+
+        <h2>ملاحظة عن الخصوصية</h2>
+
+        <p>الوسوم في الرابط لا تجمع بيانات شخصية، لكنها تكشف أن الزائر جاء من ملصق معين. هذا لا يضر أحداً، لكنه يذكّرك بأن أي رابط تشاركه علناً يمكن قراءته. لا تضع في الوسم اسم شخص أو رقم هاتف.</p>
+
+        <h2>أسئلة شائعة</h2>
+
+        <h3>هل يمكن تتبع المسح بدون أناليتكس؟</h3>
+
+        <p>نعم، بأي أداة تحليلات تدعم معاملات الرابط، أو باختلاف عدد الزيارات قبل وبعد توزيع الملصقات. لكن التتبع بالوسوم أدق وأسهل في القراءة.</p>
+
+        <h3>هل يعمل الوسم مع كل الصفحات؟</h3>
+
+        <p>يعمل مع الصفحات التي تقبل معاملات في الرابط. بعض الصفحات تحذف المعاملات عند التحويل، وفي هذه الحالة استخدم صفحة هبوط بسيطة تقبل الوسوم.</p>
+
+        <h2>الخلاصة</h2>
+
+        <p>رمز QR بلا وسم هو ملصق أعمى. أربعة وسوم بسيطة، اختبار قبل الطباعة، وتقرير واحد بعد أسبوع، وستعرف أي ملصق يعمل وأيها لا يستحق الطباعة مرة أخرى.</p>
+
+        <p><strong>اقرأ أيضاً:</strong> <a href="./qr-code-guide.html">دليل رمز QR الاحترافي</a>، <a href="./qr-wifi-restaurant-menu.html">رمز QR للواي فاي والمنيو</a>، و<a href="./qr-codes-for-teachers.html">رموز QR للمعلمين</a>.</p>
+
+        <div class="article-cta">
+          <div>
+            <strong>أنشئ رمز QR لرابطك المتتبع</strong>
+            <span>الصق رابط UTM واحصل على رمز واضح جاهز للطباعة أو للنشر.</span>
+          </div>
+          <a class="btn btn-primary" href="../#qr">افتح مولد رمز QR</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENGLISH ARTICLE -->
+    <article class="article-card lang-block" data-lang="en">
+      <header class="article-header">
+        <span class="guide-tag">QR Codes</span>
+        <h1>How to Track QR Code Scans with UTM Links</h1>
+        <div class="article-meta">
+          <span>Reading time: 4 min</span>
+          <span>Updated: December 2026</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <p class="article-lead">You print a hundred stickers with a QR code, hand them out at a shop, and then wonder how many people actually scanned. If the code points at your homepage with no tags, your analytics cannot tell you, because that visit looks like every other visit.</p>
+
+        <h2>UTM tags you actually need</h2>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Tag</th>
+                <th>Meaning</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>utm_source</td><td>Where it came from</td><td>['qr', 'mono']</td></tr>
+              <tr><td>utm_medium</td><td>The medium</td><td>['print', 'mono']</td></tr>
+              <tr><td>utm_campaign</td><td>Campaign name</td><td>['menu-2026', 'mono']</td></tr>
+              <tr><td>utm_content</td><td>Extra detail</td><td>['table-tent', 'mono']</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The first tag starts with a question mark and every following tag with an ampersand. One wrong character and the link opens the wrong page or records nothing.</p>
+
+        <h2>Build it, test it, print it</h2>
+
+        <ol>
+          <li>Write the full destination URL.</li>
+          <li>Add the four tags in lowercase with no spaces.</li>
+          <li>Open the link in a browser and confirm the page loads.</li>
+          <li>Generate the QR code from the tagged link, not the original.</li>
+          <li>Scan it yourself before printing a hundred stickers.</li>
+          <li>After a week, look for the campaign name in your analytics.</li>
+        </ol>
+
+        <div class="guide-callout"><strong>Name campaigns for your future self:</strong> something like menu-cairo-nasr-city-oct still makes sense six months later.</div>
+
+        <h2>Bottom line</h2>
+
+        <h2>One code per placement</h2>
+
+        <p>Give each location its own tag: table tents, counter, flyer. The difference in the report tells you which spot actually brings visitors, and you may find that half the stickers are never scanned.</p>
+
+        <h2>A scan is not a visit</h2>
+
+        <p>Between the scan and the session many things fail: a camera that will not focus, a wrong link, a slow page. Real scans always outnumber recorded sessions, so never judge a campaign on one number.</p>
+
+        <h2>What to do with the numbers</h2>
+
+        <p>Repeat and expand what works. Before cancelling what does not, test the code in the same spot yourself, because lighting or placement may be the problem rather than the idea.</p>
+
+        <h2>Comparing two placements</h2>
+
+        <p>Give each location its own campaign name, then compare sessions after two weeks. If one spot delivers most of the traffic, the right move is more stickers there, not more stickers everywhere.</p>
+
+        <h2>Set an end date</h2>
+
+        <p>Stickers that stay for years keep producing visits and also blur the numbers. Put the start date into the campaign name so the report stays readable.</p>
+
+        <p>A QR code without a tag is a blind sticker. Four tags, one test before printing, and one report a week later tell you which sticker earned a second print run.</p>
+
+        <div class="article-cta">
+          <div>
+            <strong>Generate a QR for your tracked link</strong>
+            <span>Paste your UTM link and get a clean, print-ready code.</span>
+          </div>
+          <a class="btn btn-primary" href="../#qr">Open QR Generator</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 Adaty</div>
+      <div class="footer-links">
+        <a class="footer-link" href="./"><span class="lang-block" data-lang="ar">كل الشروحات</span><span class="lang-block" data-lang="en">All Guides</span></a>
+        <a class="footer-link" href="../"><span class="lang-block" data-lang="ar">الأدوات</span><span class="lang-block" data-lang="en">Tools</span></a>
+      </div>
+    </div>
+  </footer>
+  <script src="./guide.js"></script>
+</body>
+</html>
