@@ -116,6 +116,26 @@
           <span data-i18n="tabCompress">ضغط وتحجيم الصور</span>
         </button>
 
+        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="img2pdf" id="tabBtnImg2Pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M9 15h6"></path>
+            <path d="M12 12v6"></path>
+          </svg>
+          <span data-i18n="tabImg2Pdf">صور إلى PDF</span>
+        </button>
+
+        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="invoice" id="tabBtnInvoice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"></path>
+            <path d="M8 7h8"></path>
+            <path d="M8 11h8"></path>
+            <path d="M8 15h5"></path>
+          </svg>
+          <span data-i18n="tabInvoice">صانع الفواتير</span>
+        </button>
+
         <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="qr" id="tabBtnQr">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7"></rect>
@@ -286,6 +306,271 @@
               </div>
 
               <p id="imgDimSummary" class="muted-note" style="text-align:center; direction:ltr; font-family:var(--font-mono);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PANEL 1B: Images to PDF Converter
+         ================================================================== -->
+    <section class="tool-panel" data-panel="img2pdf" id="panelImg2Pdf" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="pdfTitle">تحويل ودمج الصور إلى ملف PDF</h2>
+          <p data-i18n="pdfDesc">ارفع صورة أو عدة صور، رتّبها كما تحب، واجمعها في ملف PDF واحد جاهز للطباعة أو الإرسال — بدون رفع لأي سيرفر.</p>
+        </div>
+        <span class="privacy-badge" data-i18n="badgeLocal">يعمل داخل المتصفح</span>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="controls-col">
+          <div id="pdfDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload images for PDF">
+            <input id="pdfFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <div class="dropzone-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <strong data-i18n="pdfDropTitle">اسحب الصور هنا أو اضغط للاختيار (متعدد)</strong>
+            <span data-i18n="pdfDropSub">يدعم JPG و PNG و WebP — خصوصية 100% داخل جهازك</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pdfPageSize" data-i18n="pdfPageSize">مقاس الصفحة</label>
+              <select id="pdfPageSize" class="select">
+                <option value="a4" selected>A4</option>
+                <option value="letter">Letter</option>
+                <option value="fit" data-i18n="pdfFitImage">مناسب لحجم الصورة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdfOrientation" data-i18n="pdfOrient">الاتجاه</label>
+              <select id="pdfOrientation" class="select">
+                <option value="auto" selected data-i18n="pdfOrientAuto">تلقائي</option>
+                <option value="p" data-i18n="pdfOrientP">طولي (Portrait)</option>
+                <option value="l" data-i18n="pdfOrientL">عرضي (Landscape)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pdfMargin" data-i18n="pdfMargin">الهامش</label>
+              <select id="pdfMargin" class="select">
+                <option value="0" data-i18n="pdfMargin0">بدون هامش</option>
+                <option value="10" selected data-i18n="pdfMargin10">صغير (10 مم)</option>
+                <option value="18" data-i18n="pdfMargin18">عادي (18 مم)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdfFilename" data-i18n="pdfFilename">اسم الملف</label>
+              <input id="pdfFilename" type="text" class="input input-ltr" value="adaty-images.pdf" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="pdfQuality" data-i18n="pdfQuality">جودة الصور</label>
+              <span id="pdfQualityVal" class="value-pill">85%</span>
+            </div>
+            <input id="pdfQuality" type="range" min="40" max="100" value="85" />
+          </div>
+
+          <div class="btn-row">
+            <button id="pdfGenerateBtn" type="button" class="btn btn-primary" disabled data-i18n="pdfGenerate">إنشاء وتحميل PDF</button>
+            <button id="pdfClearBtn" type="button" class="btn btn-secondary" disabled data-i18n="pdfClear">مسح الكل</button>
+          </div>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-stage" style="justify-content:flex-start; align-items:stretch;">
+            <div class="label-row">
+              <span class="field-label"><span data-i18n="pdfCountLabel">عدد الصور:</span> <strong id="pdfCountBadge" class="value-pill">0</strong></span>
+            </div>
+            <div id="pdfEmptyHint" class="empty-hint" style="margin-block:auto;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <span data-i18n="pdfEmpty">اختر صورة أو أكثر لبدء تجميع ملف PDF.</span>
+            </div>
+            <div id="pdfImagesList" class="pdf-list hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PANEL 1C: Simple Bilingual Invoice Maker
+         ================================================================== -->
+    <section class="tool-panel" data-panel="invoice" id="panelInvoice" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="invTitle">صانع الفواتير الاحترافية (PDF)</h2>
+          <p data-i18n="invDesc">أنشئ فاتورة عربية أو إنجليزية نظيفة لمتجرك أو عملك الحر، واحفظها كـ PDF أو أرسل ملخصها عبر واتساب.</p>
+        </div>
+        <span class="privacy-badge" data-i18n="badgeLocal">يعمل داخل المتصفح</span>
+      </div>
+
+      <div class="workspace-grid preview-wide">
+        <div class="controls-col">
+          <div class="btn-row">
+            <input id="invLogoInput" type="file" accept="image/*" hidden />
+            <button id="invLogoBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="invLogoBtn">إضافة لوجو</button>
+            <button id="invLogoClearBtn" type="button" class="btn btn-soft btn-sm hidden" data-i18n="invLogoClear">إزالة</button>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="invBizName" data-i18n="invBizName">اسم النشاط / المتجر</label>
+              <input id="invBizName" type="text" class="input" value="استوديو أداتي" />
+            </div>
+            <div class="field">
+              <label for="invBizPhone" data-i18n="invBizPhone">رقم الهاتف / واتساب</label>
+              <input id="invBizPhone" type="tel" class="input input-ltr" placeholder="01012345678" />
+            </div>
+          </div>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label for="invBizAddr" data-i18n="invBizAddr">العنوان أو المدينة</label>
+              <input id="invBizAddr" type="text" class="input" placeholder="القاهرة، مصر" />
+            </div>
+            <div class="field">
+              <label for="invNumber" data-i18n="invNumber">رقم الفاتورة</label>
+              <input id="invNumber" type="text" class="input input-ltr" value="INV-001" />
+            </div>
+            <div class="field">
+              <label for="invDate" data-i18n="invDate">التاريخ</label>
+              <input id="invDate" type="date" class="input input-ltr" />
+            </div>
+          </div>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label for="invClientName" data-i18n="invClientName">اسم العميل</label>
+              <input id="invClientName" type="text" class="input" placeholder="أحمد محمد" />
+            </div>
+            <div class="field">
+              <label for="invClientPhone" data-i18n="invClientPhone">رقم العميل (اختياري)</label>
+              <input id="invClientPhone" type="tel" class="input input-ltr" placeholder="01000000000" />
+            </div>
+            <div class="field">
+              <label for="invCurrency" data-i18n="invCurrency">العملة</label>
+              <select id="invCurrency" class="select">
+                <option value="ج.م" selected>EGP (ج.م)</option>
+                <option value="ر.س">SAR (ر.س)</option>
+                <option value="د.إ">AED (د.إ)</option>
+                <option value="د.ك">KWD (د.ك)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field sub-section">
+            <div class="label-row">
+              <span class="field-label" data-i18n="invItemsLabel">البنود / الأصناف</span>
+              <button id="invAddItemBtn" type="button" class="btn btn-soft btn-sm" data-i18n="invAddItem">+ إضافة بند</button>
+            </div>
+            <div class="inv-editor-head">
+              <span data-i18n="invColDesc">الوصف</span>
+              <span data-i18n="invColQty">الكمية</span>
+              <span data-i18n="invColPrice">السعر</span>
+              <span></span>
+            </div>
+            <div id="invItemsEditor" class="inv-editor-list"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="invDiscount" data-i18n="invDiscount">خصم (%)</label>
+              <input id="invDiscount" type="number" class="input input-ltr" min="0" max="100" step="0.5" value="0" />
+            </div>
+            <div class="field">
+              <label for="invTax" data-i18n="invTax">ضريبة / VAT (%)</label>
+              <input id="invTax" type="number" class="input input-ltr" min="0" max="100" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="invNotes" data-i18n="invNotes">ملاحظات / طرق الدفع</label>
+            <textarea id="invNotes" class="textarea" style="min-height:70px;" data-i18n-placeholder="invNotesPh" placeholder="مثال: الدفع عبر إنستاباي أو فودافون كاش أو عند الاستلام."></textarea>
+          </div>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-stage" style="align-items:stretch;">
+            <div id="invPaper" class="inv-paper">
+              <div class="inv-paper-head">
+                <div class="inv-biz-wrap">
+                  <img id="pvInvLogo" class="inv-logo hidden" alt="Business logo" />
+                  <div>
+                    <h3 id="pvInvBizName" class="inv-biz-name">استوديو أداتي</h3>
+                    <div id="pvInvBizMeta" class="inv-biz-meta"></div>
+                  </div>
+                </div>
+                <div class="inv-badge-box">
+                  <div class="inv-badge-title" data-i18n="invPreviewTitle">فاتورة</div>
+                  <div class="inv-meta-line">#<span id="pvInvNumber">INV-001</span></div>
+                  <div id="pvInvDate" class="inv-meta-line"></div>
+                </div>
+              </div>
+
+              <div class="inv-client-box">
+                <div class="inv-client-label" data-i18n="invBillTo">فاتورة إلى</div>
+                <div id="pvInvClientName" class="inv-client-name">اسم العميل</div>
+                <div id="pvInvClientPhone" class="inv-client-phone"></div>
+              </div>
+
+              <div class="inv-table-wrap">
+                <table class="inv-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="invColDesc">الوصف</th>
+                      <th class="inv-num" data-i18n="invColQty">الكمية</th>
+                      <th class="inv-num" data-i18n="invColPrice">السعر</th>
+                      <th class="inv-num" data-i18n="invColTotal">الإجمالي</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pvInvRows"></tbody>
+                </table>
+              </div>
+
+              <div class="inv-totals">
+                <div class="inv-total-row">
+                  <span data-i18n="invSubtotal">المجموع الفرعي</span>
+                  <strong id="pvInvSubtotal" style="font-family:var(--font-mono); direction:ltr;">0</strong>
+                </div>
+                <div id="pvInvDiscountRow" class="inv-total-row hidden">
+                  <span data-i18n="invDiscountLabel">الخصم</span>
+                  <strong id="pvInvDiscount" style="font-family:var(--font-mono); direction:ltr;">0</strong>
+                </div>
+                <div id="pvInvTaxRow" class="inv-total-row hidden">
+                  <span data-i18n="invTaxLabel">الضريبة</span>
+                  <strong id="pvInvTax" style="font-family:var(--font-mono); direction:ltr;">0</strong>
+                </div>
+                <div class="inv-total-row is-grand">
+                  <span data-i18n="invTotal">الإجمالي النهائي</span>
+                  <strong id="pvInvTotal" style="font-family:var(--font-mono); direction:ltr;">0</strong>
+                </div>
+              </div>
+
+              <div id="pvInvNotesWrap" class="inv-notes-box hidden">
+                <strong data-i18n="invNotesTitle">ملاحظات وطرق الدفع</strong>
+                <span id="pvInvNotes"></span>
+              </div>
+            </div>
+
+            <div id="invActionBar" class="btn-row" style="justify-content:center;">
+              <button id="invPrintBtn" type="button" class="btn btn-primary" data-i18n="invPrintBtn">حفظ / طباعة PDF</button>
+              <button id="invWaShareBtn" type="button" class="btn btn-secondary" data-i18n="invWaShareBtn">إرسال ملخص واتساب</button>
             </div>
           </div>
         </div>
@@ -861,9 +1146,12 @@
 
   <!-- Scripts -->
   <script src="./vendor/qrcode.js"></script>
+  <script src="./vendor/jspdf.umd.min.js"></script>
   <script src="./i18n.js"></script>
   <script src="./app.js"></script>
   <script src="./tools/image.js"></script>
+  <script src="./tools/img2pdf.js"></script>
+  <script src="./tools/invoice.js"></script>
   <script src="./tools/qr.js"></script>
   <script src="./tools/text.js"></script>
   <script src="./tools/avatar.js"></script>
