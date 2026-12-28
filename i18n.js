@@ -215,6 +215,9 @@ window.ADATY_I18N = {
     g5Tag: "هوية بصرية",
     g5Title: "أسرار تصميم صورة عرض احترافية",
     g5Desc: "كيف تتفادى القص الدائري وتختار ألوان إطار تبرز حسابك بوضوح.",
+    g6Tag: "كتابة ومحتوى",
+    g6Title: "قوالب بايو احترافية لإنستغرام وتيك توك",
+    g6Desc: "معادلة الـ 3 أسطر وأمثلة جاهزة للمتاجر والمستقلين والكافيهات.",
 
     modalAboutTitle: "عن منصة أداتي | Adaty",
     modalAboutBody: `
@@ -461,6 +464,9 @@ window.ADATY_I18N = {
     g5Tag: "Branding",
     g5Title: "Design a Standout Social Profile Picture",
     g5Desc: "Frame properly for circular crops and pick contrasting gradient rings.",
+    g6Tag: "Captions & Bios",
+    g6Title: "Instagram & TikTok Bio Templates That Convert",
+    g6Desc: "The 3-line formula with ready-to-edit templates for stores and creators.",
 
     modalAboutTitle: "About Adaty",
     modalAboutBody: `
